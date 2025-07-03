@@ -25,6 +25,15 @@ The application is structured into the tabs displayed in the left side of the ap
 The `RECORD` tab contains all the controls and viewers related to recording new images or videos, while the `VIEWER` tab contains controls designed to visualize already recorded data. 
 
 ## `RECORD` tab
+This tab contains all components needed to start and stop video recordings, adjust data acquisition parameters like integration time, log messages to a file, or adjust the view of the images that are gathered from each camera. 
+
+### Selecting a camera
+Initially, many components are disabled because there no camera has been selected. You can select the camera you want to use by clicking the dropdown menu on the top left of the GUI.
+
+![image](https://github.com/user-attachments/assets/5aa66e2e-8618-4f94-a5eb-a27c48019b6f "Camera selection components")
+
+Once the camera is selected and the connection to it has been established, the corresponding UI components will be enabled.
+If you connect a camera to your computer after the application has been started, it will not be displayed in the dropdown menu. To scan all cameras connected to the computer, you can press the reload button, this might take a couple of seconds to finish. 
 
 ## `VIEWER` tab
 This tab contains all the components needed to visualize either previously recorded files, or files that are currently being recorded.
