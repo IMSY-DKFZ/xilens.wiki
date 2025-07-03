@@ -35,6 +35,15 @@ Initially, many components are disabled because there no camera has been selecte
 Once the camera is selected and the connection to it has been established, the corresponding UI components will be enabled.
 If you connect a camera to your computer after the application has been started, it will not be displayed in the dropdown menu. To scan all cameras connected to the computer, you can press the reload button, this might take a couple of seconds to finish. 
 
+### File saving paths
+
+![image](https://github.com/user-attachments/assets/8e4a954e-e16d-4a04-ad33-a68ac9c6b05f)
+
+### Exposure time and skip frames
+
+![image](https://github.com/user-attachments/assets/14c1e6c7-6d46-4524-b35f-6cc5eed5b01c)
+
+
 ## `VIEWER` tab
 This tab contains all the components needed to visualize either previously recorded files, or files that are currently being recorded.
 
