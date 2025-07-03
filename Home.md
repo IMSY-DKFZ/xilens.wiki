@@ -43,6 +43,9 @@ If you connect a camera to your computer after the application has been started,
 
 ![image](https://github.com/user-attachments/assets/14c1e6c7-6d46-4524-b35f-6cc5eed5b01c)
 
+### Logging messages
+
+![image](https://github.com/user-attachments/assets/7dcdaf1d-157e-4435-83ca-bce14b9e7c4e)
 
 ## `VIEWER` tab
 This tab contains all the components needed to visualize either previously recorded files, or files that are currently being recorded.
@@ -58,3 +61,7 @@ If the file is successfully opened, the slider is activated. You can drag the ha
 
 The file is only opened once at the beginning, which means that if changes to the file occur while you are viewing it, such changes are not reflected immediately. To load the changes to the file, for example if you are currently saving data to the same file, you can either press the reload button (button with reload arrow), or press click on the line edit component and then press `RETURN`. 
 Once the file is reopened successfully, the slider will be updated to reflect the correct number of images in the file. 
+
+## Status bar
+
+![image](https://github.com/user-attachments/assets/47258b35-9030-4d3b-8c82-247abcc7b970)
