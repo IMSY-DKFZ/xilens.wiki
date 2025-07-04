@@ -4,6 +4,8 @@ Welcome to the `XiLens` /ksɪlɛns/ wiki!
 
 This wiki is dedicated specifically to documenting how the graphical user interface (GUI) of `XiLens` can be used. If you are looking for the general documentation of this application, you should look in our [official documentation](https://xilens.readthedocs.io/).
 
+> The entire GUI is populated with tool tips, whenever you are in doubt about what certain part of the GUI does, simply hover over it with the cursor, a message will appear indicating what that components does. 
+
 ## Landing view
 When you first launch the application, you will be presented with the following application. The application is sorted into different tabs, where each tab contains grouped components that have been categorized depending on their intended use. 
 
@@ -30,6 +32,10 @@ The `RECORD` tab contains all the controls and viewers related to recording new 
 
 ## `RECORD` tab
 This tab contains all components needed to start and stop video recordings, adjust data acquisition parameters like integration time, log messages to a file, or adjust the view of the images that are gathered from each camera. 
+
+Notice that in the middle of the GUI there is a handle that can be dragged left or right to hide the left control panel when desired. 
+
+![image](https://github.com/user-attachments/assets/81572de4-e2a1-4e60-b0b3-0fbea4990d97 "Splitter")
 
 ### Selecting a camera
 Initially, many components are disabled because there no camera has been selected. You can select the camera you want to use by clicking the dropdown menu on the top left of the GUI.
@@ -67,25 +73,29 @@ Messages can be recorded at any time to the file `logFile.txt`. The time stamps 
 
 ### Image viewer
 Almost all image-related controls both for display and recording are arranged in the `tool bar` with different buttons. 
+The images gathered from the camera are displayed in two main displays, the top one corresponds to the `raw` image, white the bottom one corresponds to either the true `RGB` image or merely a reconstruction depending on the camera type. Notice that between both displays there is a handle (![image](https://github.com/user-attachments/assets/b71b6604-6908-49fd-a1da-6cb84779c9db)) that can be dragged up or down to hide each display if desired.
+
+<p align="center">
 
 ![image](https://github.com/user-attachments/assets/f350329a-820a-4297-8965-d76c22f83cbb "Image viewer and tool buttons")
 
+</p>
+
+- ![image](https://github.com/user-attachments/assets/8fde243e-9f0b-47ac-b0c4-04748c645732 "Record") **Record video**: This button controls the start and stop of a video recording sequence. To stop an undergoing video recording, simply press this button again. The video sequence is stored in the file path indicated in the main GUI dialog (left side of the GUI). 
+- ![image](https://github.com/user-attachments/assets/3000b29d-5f5f-4113-834e-cdd4f3f6e20a "Snapshot") **Record snapshots**: This button triggers the recording of a pre-defined number of images to a file. To control the name of the file to store snapshots and the number of snapshots, click on the bottom right arrow of the button. IF the name of the snapshot file is the same as the name of the file indicated in the main GUI, an error window is displayed. To prevent data corruption, snapshots are not allowed to be stored in the same file where videos are meant to be stored.
+- ![image](https://github.com/user-attachments/assets/af2d4a58-a56f-4e06-b9ce-15e6c46a7ced "White reference") **Record white reference**: Triggers the recording of a white reference. The camera should be adjusted to image a white target such as `Spectralon`. `100` images are recorded to a file called `white` in the folder indicated in the main GUI dialog. The progress bar in the status bar indicates the progress of this operation. If this button is pressed again, a new file is created with the same name suffixed with an integer value higher than the previous one encountered in the same folder.
+- ![image](https://github.com/user-attachments/assets/7365d0e6-694c-4f5d-bb4c-d18611bf0308 "Dark reference") **Record dark reference**: Triggers the recording of a dark reference. The camera lens should be covered such that no light reaches the sensor. The behavior of this button is equivalent to the one of `record white reference`. 
+- ![image](https://github.com/user-attachments/assets/ae6b1eea-89eb-431c-a21a-b5aaec4074ca "RGB bands") **RGB image bands**: This button is only activated for spectral cameras, where an RGB image reconstruction is not trivial. By clicking on it, a dialog appears that controls the spectral image channels that are used to reconstruct an RGB representation of the image. 
+- ![image](https://github.com/user-attachments/assets/8c9471c3-73c5-4bb6-be5d-da1c5fe55bec "Brightness") **Image brightness**: This button controls the RGB image brightness. When clicking on it, a slider appears that controls the level of image intensity, the value displayed in the slider is arbitrary and might change in future releases.
+- ![image](https://github.com/user-attachments/assets/d49ba882-7f00-4993-bc9d-9b5c065e5da6 "Band selector") **Band selector**: This button is only activated for spectral cameras, where a single channel image channel is usually desired to be displayed. When clicking on it, a slider appears that controls the image channel to be displayed. 
+- ![image](https://github.com/user-attachments/assets/b037c9b5-93d5-4bd7-a622-81f0d315f0f6 "Image normalization") **Image normalization**: This button controls whether to apply image histogram normalization or not.
+- ![image](https://github.com/user-attachments/assets/9147a8eb-861c-47fa-b4a3-8d379fbde6e9 "Auto exposure) **Auto exposure**: This button controls whether the image exposure should be automatically controlled by the camera.
+- ![image](https://github.com/user-attachments/assets/6b00000e-2dc2-421e-85ae-9a69658a7dea "Image saturation") **Image saturation**: This button controls the color and the `min` and `max` values used for determining which pixels are `under-exposed` and which are `over-exposed`. To control these parameters, simply click on the bottom right arrow of the button. Notice that both the `min` and `max` values should be of in `int8` type because the colorization is only done in `int8` images used for display. By default, images are recorded to file in `int16` format, so you should make the appropriate conversion of the `min & max` values for the display. For example, if a camera records data in `10bits` (max value of `1024`), and you would like the `over-exposure` limit to be `1000` counts, you should set the `max` value to $max = 1000/10^2$.
+
+The colorization of each pixel is done in a parallelized manner. However, it has a relatively high computational cost for some CPU architectures. If you notice that the application is slow on your computer, try to click in the center of this button to deactivate pixel saturation display. 
 
 ## `VIEWER` tab
 This tab contains all the components needed to visualize either previously recorded files, or files that are currently being recorded.
-
-- ![image](https://github.com/user-attachments/assets/8fde243e-9f0b-47ac-b0c4-04748c645732) **Record video**: This button controls the start and stop of a video recording sequence. To stop an undergoing video recording, simply press this button again. The video sequence is stored in the file path indicated in the main GUI dialog (left side of the GUI). 
-- ![image](https://github.com/user-attachments/assets/3000b29d-5f5f-4113-834e-cdd4f3f6e20a) **Record snapshots**: This button triggers the recording of a pre-defined number of images to a file. To control the name of the file to store snapshots and the number of snapshots, click on the bottom right arrow of the button. IF the name of the snapshot file is the same as the name of the file indicated in the main GUI, an error window is displayed. To prevent data corruption, snapshots are not allowed to be stored in the same file where videos are meant to be stored.
-- ![image](https://github.com/user-attachments/assets/af2d4a58-a56f-4e06-b9ce-15e6c46a7ced) **Record white reference**: Triggers the recording of a white reference. The camera should be adjusted to image a white target such as `Spectralon`. `100` images are recorded to a file called `white` in the folder indicated in the main GUI dialog. The progress bar in the status bar indicates the progress of this operation. If this button is pressed again, a new file is created with the same name suffixed with an integer value higher than the previous one encountered in the same folder.
-- ![image](https://github.com/user-attachments/assets/7365d0e6-694c-4f5d-bb4c-d18611bf0308) **Record dark reference**: Triggers the recording of a dark reference. The camera lens should be covered such that no light reaches the sensor. The behavior of this button is equivalent to the one of `record white reference`. 
-- ![image](https://github.com/user-attachments/assets/ae6b1eea-89eb-431c-a21a-b5aaec4074ca) **RGB image bands**: This button is only activated for spectral cameras, where an RGB image reconstruction is not trivial. By clicking on it, a dialog appears that controls the spectral image channels that are used to reconstruct an RGB representation of the image. 
-- ![image](https://github.com/user-attachments/assets/8c9471c3-73c5-4bb6-be5d-da1c5fe55bec) **Image intensity**: This button controls the RGB image intensity. When clicking on it, a slider appears that controls the level of image intensity, the value displayed in the slider is arbitrary and might change in future releases.
-- ![image](https://github.com/user-attachments/assets/d49ba882-7f00-4993-bc9d-9b5c065e5da6) **Band selector**: This button is only activated for spectral cameras, where a single channel image channel is usually desired to be displayed. When clicking on it, a slider appears that controls the image channel to be displayed. 
-- ![image](https://github.com/user-attachments/assets/b037c9b5-93d5-4bd7-a622-81f0d315f0f6) **Image normalization**: This button controls whether to apply image histogram normalization or not.
-- ![image](https://github.com/user-attachments/assets/9147a8eb-861c-47fa-b4a3-8d379fbde6e9) **Auto exposure**: This button controls whether the image exposure should be automatically controlled by the camera.
-- ![image](https://github.com/user-attachments/assets/6b00000e-2dc2-421e-85ae-9a69658a7dea) **Image saturation**: This button controls the color and the `min` and `max` values used for determining which pixels are `under-exposed` and which are `over-exposed`. To control these parameters, simply click on the bottom right arrow of the button. Notice that both the `min` and `max` values should be of in `int8` type because the colorization is only done in `int8` images used for display. By default, images are recorded to file in `int16` format, so you should make the appropriate conversion of the `min & max` values for the display. For example, if a camera records data in `10bits` (max value of `1024`), and you would like the `over-exposure` limit to be `1000` counts, you should set the `max` value to $max = 1000/10^2$.
-
-The colorization of each pixel is done in a parallelized manner. However, it has a relatively high computational cost for some CPU architectures. If you notice that the application is slow on your computer, try to click in the center of this button to deactivate pixel saturation display. 
 
 <p align="center">
 
@@ -109,4 +119,8 @@ The status bar is only used to display useful information regarding the camera s
 - **FPS**: The frame rate displayed in the status bar corresponds to an estimate of the number of frames per second that are being stored to file. This is computed by measuring the time it takes to record a certain number of images to file. The text label next to the LCD display indicated an estimated frame rate calculated only based on the exposure time and the number of skipped frames. The LCD display is only updated while recording a video, since the computation is done live. 
 - **Time**: The time corresponds to the time that the current recording has taken. This display is reset when pressing the `stop` button. 
 
+<p align="center">
+
 ![image](https://github.com/user-attachments/assets/47258b35-9030-4d3b-8c82-247abcc7b970)
+
+</p>
