@@ -37,11 +37,22 @@ If you connect a camera to your computer after the application has been started,
 
 ### File saving paths
 
-![image](https://github.com/user-attachments/assets/8e4a954e-e16d-4a04-ad33-a68ac9c6b05f)
+In order to save images or videos, you first have to define the folder where the data is to be stored, and the file name through the following dialog. The recorded files are stored with a pre-defined file extension, by default, files are stored with the `.b2nd` file extension. 
+These fields cannot be modified while recordings are taking place.
+
+![image](https://github.com/user-attachments/assets/8e4a954e-e16d-4a04-ad33-a68ac9c6b05f "File saving paths")
 
 ### Exposure time and skip frames
+The speed at which images are recorded depends on several factors like exposure time, how many frames are skipped between consecutive saving operations, and the type of hard drive (SSD vs. HDD). 
+The exposure time particularly regulates for how long and image is collected by the sensor before it is read from the sensor. Higher integration times lead to higher image intensity. This value can be specified through the GUI in milliseconds by controlling the value in the spin box.
 
-![image](https://github.com/user-attachments/assets/14c1e6c7-6d46-4524-b35f-6cc5eed5b01c)
+In certain situations, you might want to keep the integration time relatively low (e.g. `40 ms`), while at the same time not wanting to record data at video-rate, for example while recording over many hours where only one image per second is required. This can be achieved by specifying the number of `skip frames`. This value indicates the number of images that are ignored (not saved to file) in between consecutive saving to file operations. As a rule of thumb, the desired frame rate (indicated at the bottom of the GUI) can be estimated by:
+
+$$fps \approx \frac{1000ms}{(skip \textunderscore frames + 1) \cdot integration \textunderscore time}.$$
+
+Keep in mind that the rate at which images are displayed in the GUI is not altered by the `skip frames`. The rate at which images are displayed is approximately $fps \textunderscore {display} \approx 1000ms / integration \textunderscore time$.
+
+![image](https://github.com/user-attachments/assets/14c1e6c7-6d46-4524-b35f-6cc5eed5b01c "Exposure and skip frame dialogs")
 
 ### Logging messages
 
